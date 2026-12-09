@@ -1,6 +1,6 @@
 import { createContext, useContext, useReducer, ReactNode } from 'react';
 import { AgentNodeData, Connection, LogEntry, AgentRole } from '../types/workflow';
-import { deepResearchSwarm, zeroBugRefactorLoop, designCritiqueEngine } from '../data/presets';
+import { typedDeepResearchSwarm, typedZeroBugRefactorLoop, typedDesignCritiqueEngine } from '../data/typedPresets';
 
 interface CanvasState {
   nodes: AgentNodeData[];
@@ -29,8 +29,8 @@ type CanvasAction =
   | { type: 'SET_SIMULATION_RUNNING'; running: boolean };
 
 const initialState: CanvasState = {
-  nodes: deepResearchSwarm.nodes as AgentNodeData[],
-  connections: deepResearchSwarm.connections as Connection[],
+  nodes: typedDeepResearchSwarm.nodes,
+  connections: typedDeepResearchSwarm.connections,
   selectedNodeId: null,
   connectingFrom: null,
   logs: [],
@@ -121,9 +121,9 @@ function canvasReducer(state: CanvasState, action: CanvasAction): CanvasState {
     case 'DELETE_CONNECTION':
       return { ...state, connections: state.connections.filter(c => c.id !== action.id) };
     case 'LOAD_PRESET': {
-      let data = deepResearchSwarm;
-      if (action.preset === 'refactor') data = zeroBugRefactorLoop;
-      if (action.preset === 'critique') data = designCritiqueEngine;
+      let data = typedDeepResearchSwarm;
+      if (action.preset === 'refactor') data = typedZeroBugRefactorLoop;
+      if (action.preset === 'critique') data = typedDesignCritiqueEngine;
       return {
         ...state,
         nodes: JSON.parse(JSON.stringify(data.nodes)) as AgentNodeData[],

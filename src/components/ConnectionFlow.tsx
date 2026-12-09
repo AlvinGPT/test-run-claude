@@ -25,10 +25,9 @@ export function ConnectionFlow() {
               fill="none"
               stroke="#64ffda"
               strokeWidth="2"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={{ duration: 0.5 }}
-              style={{ pathLength: 1 }}
             />
           </g>
         );
