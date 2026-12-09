@@ -1,1 +1,1 @@
-{"root":["./src/App.tsx","./src/main.tsx","./src/components/Canvas.tsx","./src/components/ConnectionFlow.tsx","./src/components/Inspector.tsx","./src/context/CanvasContext.tsx","./src/hooks/useWorkflowSimulation.ts"],"version":"5.9.3"}
+{"root":["./src/App.tsx","./src/main.tsx","./src/components/Canvas.tsx","./src/components/ConnectionFlow.tsx","./src/components/Inspector.tsx","./src/components/TelemetryDock.tsx","./src/context/CanvasContext.tsx","./src/data/presets.ts","./src/hooks/useWorkflowSimulation.ts","./src/types/workflow.ts"],"errors":true,"version":"5.9.3"}
