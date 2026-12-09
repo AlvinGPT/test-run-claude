@@ -1,4 +1,3 @@
-import { X } from 'lucide-react';
 import { useCanvasState, useCanvasDispatch } from '../context/CanvasContext';
 
 export function TelemetryDock() {

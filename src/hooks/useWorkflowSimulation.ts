@@ -2,14 +2,13 @@ import { useEffect } from 'react';
 import { useCanvasState, useCanvasDispatch } from '../context/CanvasContext';
 
 export default function useWorkflowSimulation() {
-  const { nodes, connections, isSimulationRunning } = useCanvasState()!;
+  const { isSimulationRunning, nodes } = useCanvasState()!;
   const dispatch = useCanvasDispatch();
 
   useEffect(() => {
     if (!isSimulationRunning) return;
 
     const runSimulation = async () => {
-      // Very basic topological wave simulation
       for (const node of nodes) {
         dispatch({ type: 'SET_NODE_STATUS', id: node.id, status: 'running' });
         dispatch({ type: 'ADD_LOG', log: { nodeId: node.id, nodeTitle: node.title, message: 'Generating tokens...', type: 'token' } });

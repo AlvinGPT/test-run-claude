@@ -11,7 +11,7 @@ export function ConnectionFlow() {
         const toNode = nodes.find(n => n.id === c.to);
         if (!fromNode || !toNode) return null;
 
-        const x1 = fromNode.position.x + 192; // right edge of node (w-48 = 192px)
+        const x1 = fromNode.position.x + 192;
         const y1 = fromNode.position.y + 48;
         const x2 = toNode.position.x;
         const y2 = toNode.position.y + 48;
@@ -28,6 +28,7 @@ export function ConnectionFlow() {
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
               transition={{ duration: 0.5 }}
+              style={{ pathLength: 1 }}
             />
           </g>
         );

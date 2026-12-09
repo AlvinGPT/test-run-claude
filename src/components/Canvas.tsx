@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useCanvasState, useCanvasDispatch } from '../context/CanvasContext';
+import { ConnectionFlow } from './ConnectionFlow';
 
 export default function Canvas() {
   const { nodes } = useCanvasState()!;
@@ -31,7 +32,7 @@ function AgentNode({ id, role, title, position, status }: any) {
       initial={position}
       animate={position}
       onClick={() => dispatch({ type: 'SELECT_NODE', id })}
-      className={`absolute w-48 h-24 bg-[#11131C]/90 border ${colors[role]} rounded-lg p-3 cursor-grab flex flex-col justify-between`}
+      className={`absolute w-48 h-24 bg-[#11131C]/90 border ${colors[role as keyof typeof colors]} rounded-lg p-3 cursor-grab flex flex-col justify-between`}
     >
       <h3 className="font-['Plus_Jakarta_Sans'] text-xs font-semibold">{title}</h3>
       <div className="flex justify-between items-end">

@@ -29,8 +29,8 @@ type CanvasAction =
   | { type: 'SET_SIMULATION_RUNNING'; running: boolean };
 
 const initialState: CanvasState = {
-  nodes: deepResearchSwarm.nodes,
-  connections: deepResearchSwarm.connections,
+  nodes: deepResearchSwarm.nodes as AgentNodeData[],
+  connections: deepResearchSwarm.connections as Connection[],
   selectedNodeId: null,
   connectingFrom: null,
   logs: [],
@@ -126,8 +126,8 @@ function canvasReducer(state: CanvasState, action: CanvasAction): CanvasState {
       if (action.preset === 'critique') data = designCritiqueEngine;
       return {
         ...state,
-        nodes: JSON.parse(JSON.stringify(data.nodes)),
-        connections: JSON.parse(JSON.stringify(data.connections)),
+        nodes: JSON.parse(JSON.stringify(data.nodes)) as AgentNodeData[],
+        connections: JSON.parse(JSON.stringify(data.connections)) as Connection[],
         selectedNodeId: null,
         connectingFrom: null,
         logs: [],
