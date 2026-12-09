@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --obsidian-slate: #090A0F;
+  --accent-biolume: #64ffda;
+}
+
+body {
+  background-color: var(--obsidian-slate);
+  color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+}
